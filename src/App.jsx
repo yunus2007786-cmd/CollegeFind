@@ -1,0 +1,42 @@
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Home from "./home.jsx";
+import Dashboard from "./dashboard.jsx";
+import About from "./about.jsx";
+import Contact from "./contact.jsx";
+import Admission from "./admission.jsx";
+import "./App.css";
+
+function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <div className="brand">
+          <img
+            src="/college-finder-mark.png"
+            alt="College Finder"
+            width="100"
+          />
+          <h2>College Finder</h2>
+        </div>
+
+        <div className="nav-links">
+          <Link to="/">Home</Link>
+          <Link to="/dashboard">Dashboard</Link>
+          <Link to="/admission">Admission Guidance</Link>
+          <Link to="/about">About</Link>
+          <Link to="/contact">Contact</Link>
+        </div>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/admission" element={<Admission />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
