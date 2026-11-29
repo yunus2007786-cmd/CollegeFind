@@ -492,3 +492,16 @@ nav {
     font-size: 26px !important;
   }
 }
+.main-footer {
+  background: #123249;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 30px;
+  border-radius: 10px;
+}
+
+.main-footer strong {
+  color: #36c9dc;
+  font-size: 18px;
+}
