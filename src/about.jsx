@@ -7,7 +7,7 @@ function About() {
 
       <div className="about-box">
         <img
-          src="/college-finder-mark.png"
+          src={`${import.meta.env.BASE_URL}college-finder-mark.png`}
           alt="College Finder"
           width="120"
         />

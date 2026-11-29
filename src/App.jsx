@@ -1,18 +1,21 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { HashRouter, Routes, Route, Link } from "react-router-dom";
+
 import Home from "./home.jsx";
 import Dashboard from "./dashboard.jsx";
 import About from "./about.jsx";
 import Contact from "./contact.jsx";
 import Admission from "./admission.jsx";
+
 import "./App.css";
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
+
       <nav>
         <div className="brand">
           <img
-            src="/college-finder-mark.png"
+            src={`${import.meta.env.BASE_URL}college-finder-mark.png`}
             alt="College Finder"
             width="100"
           />
@@ -35,7 +38,8 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
-    </BrowserRouter>
+
+    </HashRouter>
   );
 }
 
