@@ -928,3 +928,23 @@ export const collegeDirectory = [
         website: "https://www.greatlakes.edu.in/chennai/"
     }
 ];
+
+// Historical rankings: https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html
+const ranks = {"iit-madras":1,"iit-delhi":2,"iit-bombay":3,"iit-kanpur":4,"iit-kharagpur":5,"iit-roorkee":6,"iit-hyderabad":7,"nit-trichy":9,"bits-pilani":11,"srmist":14,"vit-vellore":16,"nitk-surathkal":17,"jadavpur":18,"anna-university":20,"amrita":23,"saveetha":45,"symbiosis":46,"ssn":47,"sathyabama":67,"psg-tech":67,"university-hyderabad":74,"christ":76};
+const exams = {"vit-vellore":"VITEEE (B.Tech)","srmist":"SRMJEEE (B.Tech; check current admission routes)","bits-pilani":"BITSAT (first-degree programs; check exceptions)","anna-university":"TNEA for applicable undergraduate engineering seats","nlsiu":"CLAT for applicable law programs","tnnlu":"CLAT for applicable law programs","iim-ahmedabad":"CAT for domestic MBA applicants","iim-trichy":"CAT for applicable MBA programs"};
+collegeDirectory.forEach(c => {
+  const route = c.id.startsWith('iit-') ? 'JEE Advanced / JoSAA (B.Tech)' : c.id.startsWith('nit-') || c.id === 'nitk-surathkal' ? 'JEE Main / JoSAA (B.Tech)' : exams[c.id];
+  Object.assign(c, {
+    ranking: ranks[c.id] ? `NIRF 2025 Engineering - Rank ${ranks[c.id]}` : 'Ranking not verified; see NIRF official website',
+    eligibility: route ? `${route}; check program-specific eligibility` : 'Check program-specific eligibility on official website',
+    cutoff: route ? `${route}; cutoff varies by year, program and category` : 'Check official admission notice for applicable cutoffs',
+    placement: 'Official placement statistics not verified',
+    highestPackage: 'Not verified',
+    accreditation: 'Check current accreditation on official website',
+    hostel: 'Contact institution for accommodation and availability',
+    transport: 'Contact institution for transport options',
+    scholarship: 'Check official scholarship and financial aid criteria',
+    facilities: 'See official campus facilities information',
+    rankingSource: 'https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html'
+  });
+});
