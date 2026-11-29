@@ -38,6 +38,10 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
+      <footer className="main-footer">
+  <p>© 2026 College Finder. All Rights Reserved.</p>
+  <p>Created by <strong>Mohamed Yunus J</strong></p>
+</footer>
 
     </HashRouter>
   );
