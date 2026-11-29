@@ -3,7 +3,7 @@ import { HashRouter, Routes, Route, Link } from "react-router-dom";
 import Home from "./home.jsx";
 import Dashboard from "./dashboard.jsx";
 import About from "./about.jsx";
-import Contact from "./contact.jsx";
+import Contact from "./pages/Contact.jsx";
 import Admission from "./admission.jsx";
 
 import "./App.css";
