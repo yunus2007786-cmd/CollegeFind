@@ -682,3 +682,20 @@ nav {
 .campus-placeholder small {
   color: white;
 }
+.admission-btn {
+    display: block;
+    background: #0d9488;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.admission-btn:hover {
+    background: #0f766e;
+    color: white;
+}

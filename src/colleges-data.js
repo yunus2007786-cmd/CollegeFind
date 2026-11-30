@@ -948,3 +948,6 @@ collegeDirectory.forEach(c => {
     rankingSource: 'https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html'
   });
 });
+collegeDirectory.forEach(college => {
+    college.admissionUrl = college.website;
+});

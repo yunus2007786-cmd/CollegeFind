@@ -146,6 +146,14 @@ function Home() {
             >
               Visit Official Website
             </a>
+            <a
+  href={c.admissionUrl || c.website}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="admission-btn"
+>
+  Admission Information
+</a>
 
             <button
               className="shortlist-btn"
