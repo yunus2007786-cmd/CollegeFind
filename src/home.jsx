@@ -1,4 +1,6 @@
+
 import { useState } from "react";
+import CollegeImage from "./collegeImage.jsx";
 import { collegeDirectory } from "./colleges-data.js";
 
 function Home() {
@@ -32,6 +34,7 @@ function Home() {
     }
 
     setShortlist(updated);
+
     try {
       localStorage.setItem(
         "collegeFinderShortlist",
@@ -70,24 +73,30 @@ function Home() {
           onChange={e => setSearch(e.target.value)}
         />
 
-        <select value={state}
-          onChange={e => setState(e.target.value)}>
+        <select
+          value={state}
+          onChange={e => setState(e.target.value)}
+        >
           <option value="">All States</option>
           {states.map(s => (
             <option key={s}>{s}</option>
           ))}
         </select>
 
-        <select value={course}
-          onChange={e => setCourse(e.target.value)}>
+        <select
+          value={course}
+          onChange={e => setCourse(e.target.value)}
+        >
           <option value="">All Courses</option>
           {courses.map(c => (
             <option key={c}>{c}</option>
           ))}
         </select>
 
-        <select value={fees}
-          onChange={e => setFees(e.target.value)}>
+        <select
+          value={fees}
+          onChange={e => setFees(e.target.value)}
+        >
           <option value="">All Fees</option>
           <option value="100000">Up to ₹1 Lakh</option>
           <option value="200000">Up to ₹2 Lakhs</option>
@@ -108,24 +117,33 @@ function Home() {
       <p>{shortlist.length} / 4 Colleges Shortlisted</p>
       <p>Fees are estimated annual tuition fees.</p>
 
-      {colleges.length === 0 && <p>No colleges found.</p>}
+      {colleges.length === 0 && (
+        <p>No colleges found.</p>
+      )}
 
       <div className="college-grid">
         {colleges.map(c => (
           <div className="college-card" key={c.id}>
+
+            <CollegeImage key={c.id} college={c} />
+
             <h2>{c.name}</h2>
             <p>{c.city}, {c.state}</p>
             <p>{c.type}</p>
             <p>Courses: {c.courses.join(", ")}</p>
 
             <p>
-              Estimated fees: ₹{c.feeMin.toLocaleString("en-IN")}
-              {" - "}₹{c.feeMax.toLocaleString("en-IN")}
+              Estimated fees: ₹
+              {c.feeMin.toLocaleString("en-IN")}
+              {" - "}₹
+              {c.feeMax.toLocaleString("en-IN")}
             </p>
 
-            <a href={c.website}
+            <a
+              href={c.website}
               target="_blank"
-              rel="noopener noreferrer">
+              rel="noopener noreferrer"
+            >
               Visit Official Website
             </a>
 
@@ -137,6 +155,7 @@ function Home() {
                 ? "Remove from Shortlist"
                 : "Add to Shortlist"}
             </button>
+
           </div>
         ))}
       </div>
